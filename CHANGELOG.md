@@ -5,6 +5,9 @@
 Pierwsze wydanie biblioteki (wcześniej repozytorium zawierało tylko LICENSE).
 
 ### Dodane
+- `install.wren` — układa moduły z `src/` pod `import "std/<moduł>"` (tryby: w miejscu w `wren_modules/`,
+  `--here`, `--target DIR`, `--check`, `--clean`); idempotentny, sam weryfikuje importy. Struktura repozytorium
+  (`src/`) i importy w skryptach pozostają bez zmian.
 - `std/sys`, `std/shell`, `std/fs`, `std/path`, `std/term`, `std/args`, `std/semver`, `std/git`,
   `std/net`, `std/hackeros`, `std/testing`, `std` (opis pakietu).
 - `std/hk`, `std/hk_io` — port parsera `.hk` przeniesiony z `hk-parser` (katalog `wren/`, usunięty
