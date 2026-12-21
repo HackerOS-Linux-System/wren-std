@@ -1,0 +1,16 @@
+# Pliki układane przez install.wren (kopie src/*.wren, tryb --here)
+/.std-install
+/.std-install-check.wren
+/args.wren
+/fs.wren
+/git.wren
+/hackeros.wren
+/hk.wren
+/hk_io.wren
+/net.wren
+/path.wren
+/semver.wren
+/shell.wren
+/sys.wren
+/term.wren
+/testing.wren
