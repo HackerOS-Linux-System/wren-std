@@ -41,16 +41,33 @@ Package.new().default()
 Drugi argument `Dependency` to dowolny ref gita (tag, `HEAD`, sha) — to jedyne „przypięcie wersji”
 w wren-package (nie ma lockfile). Nazwa (`"std"`) wyznacza katalog `wren_modules/std`.
 
-wren-console rozwiązuje `import "std/sys"` jako `wren_modules/std/sys.wren` (szuka katalogu
-`wren_modules` od katalogu skryptu w górę), więc po `dirt install` wystarczy:
+## Układ repozytorium i `install.wren`
 
-```wren
-import "std/shell" for Shell
-import "std/sys" for Sys
+Moduły leżą w `src/`, a skrypty importują je jako `import "std/<moduł>"`. wren-console rozwiązuje
+taki import do `wren_modules/std/<moduł>.wren` (płasko, bez `src/`), więc po samym `dirt install` pliki
+nie są jeszcze tam, gdzie interpreter ich szuka. Zamyka to **`install.wren`** — bez zmiany struktury
+repozytorium i bez zmiany importów w skryptach:
 
-Shell.sh("make -j4")                        // wypisuje "+ make -j4", przerywa przy błędzie
-var r = Sys.run(["git", "--version"], 0, true, true)   // [kod, stdout]
+```sh
+dirt install                                # klonuje std; launcher dirt uruchamia install.wren sam
+wren wren_modules/std/install.wren          # to samo ręcznie (idempotentne, można powtarzać)
 ```
+
+| polecenie | efekt |
+|---|---|
+| `wren install.wren` | (wewnątrz `wren_modules/<pakiet>/`) układa moduły z `src/` obok siebie |
+| `wren install.wren --here` | to samo w klonie repozytorium (do testów; wygenerowane pliki są w `.gitignore`) |
+| `wren install.wren --target DIR` | zapisuje do `DIR` (= katalog pakietu `std`) **tylko** moduły, `std.wren` i `LICENSE` — bez `.git`, `src/`, testów; np. `make install` |
+| `wren install.wren --check` | tylko sprawdza układ i próbnie importuje wszystkie moduły |
+| `wren install.wren --clean` | usuwa wygenerowane pliki (`src/` nietknięte) |
+
+Po każdej instalacji skrypt sam importuje wszystkie moduły tym samym interpreterem; kod wyjścia 0 = OK.
+Usuwa też moduły, których już nie ma w `src/` (lista w `.std-install`). Bez zależności — używa tylko
+wbudowanych `io` i `os`, więc działa, zanim `std` jest użyteczne. Testy w repo (`wren test/run.wren`)
+wymagają układu płaskiego: najpierw `wren install.wren --here`.
+
+Pakiet `dirt` wykonuje `wren_modules/<pakiet>/install.wren` każdej zależności po `dirt install`
+(konwencja „post-install”), więc w projektach zwykle nic nie trzeba robić ręcznie.
 
 ## Moduły
 
@@ -98,7 +115,7 @@ Wren (nie da się ich obejść bez kodu C), opisane też w nagłówku `sys.wren`
 ## Testy
 
 ```sh
-# z klonu repozytorium nic nie trzeba instalować — testy importują moduły względnie
+wren install.wren --here    # w klonie repozytorium: układa moduły z src/ (testy importują je względnie)
 wren test/run.wren          # wszystkie *_test.wren
 wren test/hk/run.wren       # testy parsera .hk (20 przypadków, przeniesione z hk-parser)
 ```
