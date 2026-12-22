@@ -1,5 +1,11 @@
 # Changelog
 
+## Niewydane
+
+### Dodane
+- `std/hpm` (wcześniej pusty plik): obsługa poleceń hpm, odczyt stanu instalacji ze store, indeks pakietów
+  (`repo.json` / `index.json`) z wpisami wskazującymi całe repo lub katalog w repo. Testy: `test/hpm_test.wren`.
+
 ## 1.0.0
 
 Pierwsze wydanie biblioteki (wcześniej repozytorium zawierało tylko LICENSE).
