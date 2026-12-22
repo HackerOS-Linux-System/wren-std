@@ -82,6 +82,7 @@ Pakiet `dirt` wykonuje `wren_modules/<pakiet>/install.wren` każdej zależności
 | `std/semver` | `Semver` | `parse`, `compare`, `sort`, `latest`, `satisfies` (`^ ~ >= <= > < = \|\|`) |
 | `std/git` | `Git` | `clone`/`checkout`/`fetch`/`head`/`resolve`, `lsRemote`/`tags`/`remoteSha` (bez pytań o hasło) |
 | `std/net` | `Net` | `get`/`getJson`/`download` przez `curl` |
+| `std/hpm` | `Hpm` | menedżer pakietów: `install`/`ensure`/`remove`/`update`/…, stan instalacji (`installed`, `currentVersion`, `satisfies`), indeks z obsługą katalogów (`index`, `source`, `manifest`, `latestVersion`) |
 | `std/hk` | `Hk` | parser i serializator plików `.hk` (port `hk-parser` 4.0, wzorzec: crate Rust) |
 | `std/hk_io` | `HkFile` | `parseFile`, zapis, `useProcessEnv()` dla `${env:X}` |
 | `std/hackeros` | `HackerOS` | `lbBuild`, `forkyLink`, `setToken`, `moveBranding`, `buildTarget`, `hasBuilder` |
